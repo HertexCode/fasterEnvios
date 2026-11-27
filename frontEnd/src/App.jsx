@@ -1,31 +1,30 @@
-import React from 'react'
+﻿import React from 'react'
 import "./index.css";
-import Home from "./components/home/Home";
-import Login from "./components/auth/Login";
-import LoginAliado from "./components/auth/LoginAliado";
-import Register from "./components/auth/Register";
-import DashboardAliado from "./components/dashboard/DashboardAliado";
-import RutaProtegida from "./components/auth/ProtectedRoute";
+import Inicio from "./features/paginaPublica/components/Inicio.jsx";
+import Autenticacion from "./features/autenticacion/components/Autenticacion.jsx";
+import AccesoAliado from "./features/autenticacion/components/AccesoAliado.jsx";
+import PanelAliado from "./features/panelAliado/PanelAliado.jsx";
+import RutaProtegida from "./features/autenticacion/components/ProtectedRoute.jsx";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { AuthProvider } from "./context/authProvider.jsx";
+import { ProveedorAutenticacion } from "./features/autenticacion/context/ProveedorAutenticacion.jsx";
 
-function App() {
+function Aplicacion() {
   return (
   <Router>
-    <AuthProvider>
+    <ProveedorAutenticacion>
       <Routes>
-        <Route exact path="/" element={<Home />} />
-        <Route exact path="/home" element={<Home />} />
-        <Route exact path="/login" element={<Login />} />
-        <Route exact path="/login-aliado" element={<LoginAliado />} />
-        <Route exact path="/register" element={<Register />} />
+        <Route exact path="/" element={<Inicio />} />
+        <Route exact path="/home" element={<Inicio />} />
+        <Route exact path="/login" element={<Autenticacion />} />
+        <Route exact path="/login-aliado" element={<AccesoAliado />} />
+        <Route exact path="/register" element={<Autenticacion />} />
         <Route element={<RutaProtegida />}>
-          <Route  exact path="/dashboard-aliado" element={<DashboardAliado />} />
+          <Route  exact path="/dashboard-aliado" element={<PanelAliado />} />
         </Route>
       </Routes>
-    </AuthProvider>
+    </ProveedorAutenticacion>
     </Router>
   )
 }
 
-export default App
+export default Aplicacion
