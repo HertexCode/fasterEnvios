@@ -1,38 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
+import { IconoDesplegar, IconoAlerta } from "../../../components/iconos/index";
+import useFormularioPago from "../hooks/useFormularioPago.jsx";
 
 const Payment = ({ pago, respuestaEnvio, onChangePago, onSubmitPago }) => {
-    const [errores, setErrores] = useState({});
-    const [mostrarOpciones, setMostrarOpciones] = useState(false);
-
-    const metodosDePago = [
-        { id: 1, nombre: "Tarjeta de Crédito", icono: "💳" },
-        { id: 2, nombre: "Tarjeta de Débito", icono: "🏦" },
-        { id: 3, nombre: "Transferencia Bancaria", icono: "🔄" },
-        { id: 4, nombre: "Billetera Digital", icono: "📱" },
-        { id: 5, nombre: "CONTRAENTREGA", icono: "💵" },
-    ];
-
-    const validarFormulario = () => {
-        const nuevosErrores = {};
-
-        if (!pago.payingPerson) {
-            nuevosErrores.payingPerson = "Selecciona quién realiza el pago";
-        }
-
-        if (!pago.methodPaymentName) {
-            nuevosErrores.methodPaymentName = "Selecciona un método de pago";
-        }
-
-        setErrores(nuevosErrores);
-        return Object.keys(nuevosErrores).length === 0;
-    };
-
-    const handleConfirmarPago = (e) => {
-        e.preventDefault();
-        if (validarFormulario()) {
-            onSubmitPago();
-        }
-    };
+    const { errores, mostrarOpciones, setMostrarOpciones, metodosDePago, confirmarPago } = useFormularioPago({ pago, onChangePago, onSubmitPago });
 
     return (
         <div className="flex flex-col gap-4 items-center overflow-y-auto max-h-96 w-full">
@@ -68,7 +39,7 @@ const Payment = ({ pago, respuestaEnvio, onChangePago, onSubmitPago }) => {
                                     {!pago.payingPerson && "¿Quién Paga?"}
                                 </span>
                                 <span className={`text-lg transition-transform ${mostrarOpciones ? "rotate-180" : ""}`}>
-                                    ▼
+                                    <IconoDesplegar className="w-4 h-4" aria-hidden="true" />
                                 </span>
                             </button>
 
@@ -123,7 +94,7 @@ const Payment = ({ pago, respuestaEnvio, onChangePago, onSubmitPago }) => {
                 {/* Mensajes de error */}
                 {errores.payingPerson && (
                     <div className="w-full text-red-600 text-sm">
-                        {errores.payingPerson && <p>⚠️ {errores.payingPerson}</p>}
+                        {errores.payingPerson && <p><IconoAlerta className="inline w-4 h-4" aria-hidden="true" /> {errores.payingPerson}</p>}
                     </div>
                 )}
             </div>
@@ -148,14 +119,14 @@ const Payment = ({ pago, respuestaEnvio, onChangePago, onSubmitPago }) => {
                                     : "border-slate-200 bg-white text-slate-800 hover:border-indigo-300"
                             }`}
                         >
-                            <div className="text-2xl">{metodo.icono}</div>
+                            <div className="text-2xl">{React.createElement(metodo.icono, { className: "w-7 h-7", "aria-hidden": true })}</div>
                             <span className="text-xs text-center">{metodo.nombre}</span>
                         </button>
                     ))}
                 </div>
 
                 {errores.methodPaymentName && (
-                    <p className="text-red-600 text-sm">⚠️ {errores.methodPaymentName}</p>
+                    <p className="text-red-600 text-sm"><IconoAlerta className="inline w-4 h-4" aria-hidden="true" /> {errores.methodPaymentName}</p>
                 )}
             </div>
 
@@ -209,7 +180,7 @@ const Payment = ({ pago, respuestaEnvio, onChangePago, onSubmitPago }) => {
             <div className="flex items-center justify-center gap-4 w-full">
                 <button
                     type="button"
-                    onClick={handleConfirmarPago}
+                    onClick={confirmarPago}
                     disabled={false}
                     className="cursor-pointer w-full h-full bg-green-600 text-white rounded-2xl p-3 transition-all duration-500 ease-in-out hover:bg-green-500 hover:shadow-lg shadow-green-800 hover:scale-100 active:scale-90">
                     Confirmar Pago

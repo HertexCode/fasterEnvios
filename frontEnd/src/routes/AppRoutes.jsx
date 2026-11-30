@@ -3,24 +3,23 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 // Layouts
 import ClientLayout from "../layouts/ClientLayout.jsx";
-import DashboardLayout from "../layouts/dashboard/DashboardLayout.jsx";
+import DashboardLayout from "../features/dashboard/layouts/DashboardLayout.jsx";
 
 // Public Pages
-import HomePage from "../pages/public/HomePage.jsx";
-import NosotrosPage from "../pages/public/NosotrosPage.jsx";
-import ContactoPage from "../pages/public/ContactoPage.jsx";
-import ServiciosPage from "../pages/public/ServiciosPage.jsx";
-import CotizadorPage from "../pages/public/CotizadorPage.jsx";
-import RastrearGuiaPage from "../pages/public/RastrearGuiaPage.jsx";
+import HomePage from "../features/home/pages/HomePage.jsx";
+import NosotrosPage from "../pages/NosotrosPage.jsx";
+import ContactoPage from "../pages/ContactoPage.jsx";
+import ServiciosPage from "../pages/ServiciosPage.jsx";
+import CotizadorPage from "../features/shipments/pages/CotizadorPage.jsx";
+import RastrearGuiaPage from "../features/shipments/pages/RastrearGuiaPage.jsx";
 
 // Auth Pages
-import LoginPage from "../features/auth/LoginPage.jsx";
-import LoginAliadoPage from "../features/auth/LoginAliadoPage.jsx";
-import RegisterPage from "../features/auth/RegisterPage.jsx";
+import LoginAliadoPage from "../features/auth/pages/LoginAliadoPage.jsx";
+import FlujoAutenticacionPage from "../features/auth/pages/FlujoAutenticacionPage.jsx";
 
 // Protected Dashboard
 import DashboardAliadoPage from "../features/dashboard/pages/DashboardAliadoPage.jsx";
-import ProtectedRoute from "./ProtectedRoute.jsx";
+import ProtectedRoute from "../features/auth/routes/ProtectedRoute.jsx";
 
 const AppRoutes = () => {
   return (
@@ -37,12 +36,14 @@ const AppRoutes = () => {
       </Route>
 
       {/* Auth Pages */}
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/login-aliado" element={<LoginAliadoPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/login" element={<FlujoAutenticacionPage />} />
+      <Route path="/aliado/login" element={<LoginAliadoPage />} />
+      <Route path="/register" element={<FlujoAutenticacionPage />} />
+      <Route path="/repartidor/login" element={<FlujoAutenticacionPage tipoCuenta="repartidor" rol="REPARTIDOR" />} />
+      <Route path="/repartidor/register" element={<FlujoAutenticacionPage tipoCuenta="repartidor" rol="REPARTIDOR" />} />
 
       {/* Dashboard Routes (Protected) */}
-      <Route element={<ProtectedRoute />}>
+      <Route element={<ProtectedRoute rolesPermitidos={["ALIADO"]} rutaLogin="/aliado/login" />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard-aliado" element={<DashboardAliadoPage />} />
         </Route>

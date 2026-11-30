@@ -1,4 +1,5 @@
 import React from "react";
+import { IconoTendencia, IconoActividad } from "../../../components/iconos/index";
 const Metrics = () => {
   return (
     <div className="flex justify-between items-center w-full ">
@@ -14,19 +15,7 @@ const Metrics = () => {
           {/* Un span contenedor para toda la métrica secundaria */}
           <span className="flex items-center text-sm font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
            12
-            <svg
-              className="w-4 h-4 mr-1"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 10l7-7m0 0l7 7m-7-7v18"
-              />
-            </svg>
+            <IconoTendencia className="w-5 h-5" aria-hidden="true" />
             <span className="font-semibold"></span>
           </span>
 
@@ -67,18 +56,7 @@ const Metrics = () => {
           <span className="flex items-center text-sm font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
            22.5
             
-            <svg 
-  className="w-4 h-4 mr-1 stroke-[2.5px]" 
-  viewBox="0 0 24 24" 
-  fill="none" 
-  stroke="currentColor" 
-  strokeLinecap="round" 
-  strokeLinejoin="round"
->
-  <line x1="19" x2="5" y1="5" y2="19" />
-  <circle cx="6.5" cy="6.5" r="2.5" />
-  <circle cx="17.5" cy="17.5" r="2.5" />
-</svg>
+            <IconoActividad className="w-5 h-5" aria-hidden="true" />
             <span className="font-semibold"></span>
           </span>
 

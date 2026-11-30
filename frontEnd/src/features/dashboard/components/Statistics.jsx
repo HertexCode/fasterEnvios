@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import useEstadisticas from "../hooks/useEstadisticas.jsx";
 import {
     BarChart,
     Bar,
@@ -14,50 +15,7 @@ import {
 
 
 const Statistics = () => {
-    const data = [
-        { month: "Ene", envios: 400 },
-        { month: "Feb", envios: 300 },
-        { month: "Mar", envios: 500 },
-        { month: "Abr", envios: 400 },
-        { month: "May", envios: 600 },
-        { month: "Jun", envios: 700 },
-    ];
-
-    const [fechaSeleccionada, setFechaSeleccionada] = useState(new Date());
-
-    const datos = {
-        "2026-04-1": { envios: 15, pendientes: 3 },
-        "2026-04-2": { envios: 8, pendientes: 1 },
-        "2026-04-3": { envios: 12, pendientes: 2 },
-    };
-
-    // Formateo de fecha para buscar en el objeto
-    const fechaKey = fechaSeleccionada.toISOString().split("T")[0];
-    const infoActual = datos[fechaKey] || { envios: 0, pendientes: 0 };
-    const porcentajeSaturacion = infoActual.envios > 10 ? 85 : 40;
-    const dataPie = [
-        { value: porcentajeSaturacion },
-        { value: 100 - porcentajeSaturacion },
-    ];
-
-    const obtenerSemana = (fecha) => {
-        const diaSemana = fecha.getDay();//obtengo el día de la semana (0-6, donde 0 es domingo)
-        const diasARestar = diaSemana === 0 ? 6 : diaSemana - 1;
-
-        const lunes = new Date(fecha);
-        lunes.setDate(fecha.getDate() - diasARestar); //resto los días necesarios para llegar al lunes
-
-        return Array.from({ length: 7 }, (_, i) => {
-            const dia = new Date(lunes);
-            dia.setDate(lunes.getDate() + i);
-            return dia;
-        });
-    }
-
-    const esDiaSeleccionado = (dia) => 
-    dia.getDate() === fechaSeleccionada.getDate() &&
-    dia.getMonth() === fechaSeleccionada.getMonth() &&
-    dia.getFullYear() === fechaSeleccionada.getFullYear();
+    const { datosGrafica, fechaSeleccionada, setFechaSeleccionada, obtenerSemana, esDiaSeleccionado, datosGraficaCircular, porcentajeSaturacion } = useEstadisticas();
 
     return (
         <div className="flex flex-col lg:flex-row gap-6 mt-2 w-full  items-start">
@@ -68,7 +26,7 @@ const Statistics = () => {
                 </h2>
                 <div className="w-full" style={{ height: 250 }}>
                     <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={data}>
+                        <BarChart data={datosGrafica}>
                             <XAxis
                                 dataKey="month"
                                 axisLine={false}
@@ -125,7 +83,7 @@ const Statistics = () => {
                         <ResponsiveContainer width={64} height={64}>
                             <PieChart>
                                 <Pie
-                                    data={dataPie}
+                                    data={datosGraficaCircular}
                                     innerRadius={20}
                                     outerRadius={28}
                                     paddingAngle={0}

@@ -1,4 +1,5 @@
 import React from "react";
+import { IconoCandado, IconoImprimir, IconoCorreo, IconoVerificar } from "../../../components/iconos/index";
 
 const Factura = ({ factura }) => {
     const handlePrint = () => {
@@ -156,7 +157,7 @@ const Factura = ({ factura }) => {
             {/* Resumen */}
             <div className="w-full bg-green-50 border-2 border-green-200 rounded-lg p-4 flex flex-col gap-3">
                 <p className="text-xs text-slate-600 text-center font-semibold">
-                    🔒 Esta es una factura electrónica oficial. Conserva este documento para tu registro.
+                    <IconoCandado className="inline w-4 h-4" aria-hidden="true" /> Esta es una factura electrónica oficial. Conserva este documento para tu registro.
                 </p>
             </div>
 
@@ -166,19 +167,19 @@ const Factura = ({ factura }) => {
                     type="button"
                     onClick={handlePrint}
                     className="cursor-pointer flex-1 bg-blue-600 text-white rounded-2xl p-3 transition-all duration-500 ease-in-out hover:bg-blue-500 hover:shadow-lg shadow-blue-800 hover:scale-100 active:scale-90">
-                    🖨️ Imprimir
+                    <IconoImprimir className="inline w-4 h-4" aria-hidden="true" /> Imprimir
                 </button>
                 <button
                     type="button"
                     onClick={handleSendEmail}
                     className="cursor-pointer flex-1 bg-indigo-600 text-white rounded-2xl p-3 transition-all duration-500 ease-in-out hover:bg-indigo-500 hover:shadow-lg shadow-indigo-800 hover:scale-100 active:scale-90">
-                    📧 Correo
+                    <IconoCorreo className="inline w-4 h-4" aria-hidden="true" /> Correo
                 </button>
                 <button
                     type="button"
                     onClick={handleFinish}
                     className="cursor-pointer flex-1 bg-green-600 text-white rounded-2xl p-3 transition-all duration-500 ease-in-out hover:bg-green-500 hover:shadow-lg shadow-green-800 hover:scale-100 active:scale-90">
-                    ✓ Terminar
+                    <IconoVerificar className="inline w-3 h-3" aria-hidden="true" /> Terminar
                 </button>
             </div>
         </div>
