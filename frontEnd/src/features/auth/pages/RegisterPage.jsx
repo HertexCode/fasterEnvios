@@ -1,14 +1,17 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import useRegistro from "../hooks/useRegistro.jsx";
+import { temasAutenticacion } from "../configuracion/temasAutenticacion.js";
 
-const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) => {
+const FormularioRegistro = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) => {
   const { usuario, alerta, cargando, exitoso, cambiarUsuario, registrar } = useRegistro({ rol });
+  const tema = temasAutenticacion[tipoCuenta] ?? temasAutenticacion.cliente;
   const { name, lastName, city, phoneNumber, identityDocument, email, password, passwordConfirmation, cedulaConfirmation, emailConfirmation } = usuario;
 
   return (
-    <section className="w-full p-6 sm:p-9">
+    <section className="w-full p-6 sm:p-9" style={{ "--color-acento": tema.colorAcento }}>
         <div className="mb-6">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Faster Envíos · {tipoCuenta}</p>
+          <p className={`mb-2 text-xs font-bold uppercase tracking-[0.18em] ${tema.textoAcento}`}>Faster Env&iacute;os &middot; {tipoCuenta}</p>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">Crea tu cuenta</h1>
           <p className="mt-2 text-sm text-slate-500">Completa tus datos para empezar a usar Faster Envíos.</p>
         </div>
@@ -31,8 +34,8 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
           noValidate
           onSubmit={registrar}
         >
-          <div className="form-group mb-5 form-dual flex gap-4">
-            <div className="input-wrapper relative w-1/2">
+          <div className="form-group mb-5 form-dual flex flex-col gap-4 sm:flex-row">
+            <div className="input-wrapper relative w-full sm:w-1/2">
               <input
                 type="text"
                 id="name"
@@ -42,12 +45,12 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="name"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer placeholder:text-slate-400"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer placeholder:text-slate-400"
               />
             </div>
             <span className="block text-red-500 text-xs font-medium mt-1 ml-1 opacity-0 -translate-y-1 transition-all duration-200" id="nameError"></span>
 
-            <div className="input-wrapper relative w-1/2">
+            <div className="input-wrapper relative w-full sm:w-1/2">
               <input
                 type="text"
                 id="lastName"
@@ -57,14 +60,14 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="lastName"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
             </div>
             <span className="block text-red-500 text-xs font-medium mt-1 ml-1 opacity-0 -translate-y-1 transition-all duration-200" id="lastNameError"></span>
           </div>
 
-          <div className="form-group mb-5 form-dual flex gap-4">
-            <div className="input-wrapper relative w-1/2">
+          <div className="form-group mb-5 form-dual flex flex-col gap-4 sm:flex-row">
+            <div className="input-wrapper relative w-full sm:w-1/2">
               <input
                 type="text"
                 id="city"
@@ -74,12 +77,12 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="city"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
             </div>
             <span className="block text-red-500 text-xs font-medium mt-1 ml-1 opacity-0 -translate-y-1 transition-all duration-200" id="cityError"></span>
 
-            <div className="input-wrapper relative w-1/2">
+            <div className="input-wrapper relative w-full sm:w-1/2">
               <input
                 type="text"
                 id="phoneNumber"
@@ -89,13 +92,13 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="phoneNumber"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
             </div>
             <span className="block text-red-500 text-xs font-medium mt-1 ml-1 opacity-0 -translate-y-1 transition-all duration-200" id="contactError"></span>
           </div>
-          <div className="form-group mb-5 form-dual flex gap-4">
-            <div className="input-wrapper relative w-1/2">
+          <div className="form-group mb-5 form-dual flex flex-col gap-4 sm:flex-row">
+            <div className="input-wrapper relative w-full sm:w-1/2">
               <input
                 type="text"
                 id="identityDocument"
@@ -105,12 +108,12 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="identityDocument"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
             </div>
             <span className="block text-red-500 text-xs font-medium mt-1 ml-1 opacity-0 -translate-y-1 transition-all duration-200" id="cedulaError"></span>
 
-            <div className="input-wrapper relative w-1/2">
+            <div className="input-wrapper relative w-full sm:w-1/2">
               <input
                 type="text"
                 id="cedulaConfirmation"
@@ -120,7 +123,7 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="cedulaConfirmation"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
             </div>
             <span className="block text-red-500 text-xs font-medium mt-1 ml-1 opacity-0 -translate-y-1 transition-all duration-200" id="cedulaConfirmationError"></span>
@@ -137,7 +140,7 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="email"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
             </div>
             <span className="block text-red-500 text-xs font-medium mt-1 ml-1 opacity-0 -translate-y-1 transition-all duration-200" id="emailError"></span>
@@ -153,7 +156,7 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="emailConfirmation"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
             </div>
             <span className="block text-red-500 text-xs font-medium mt-1 ml-1 opacity-0 -translate-y-1 transition-all duration-200" id="emailConfirmationError"></span>
@@ -170,7 +173,7 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="current-password"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 pr-12 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 pr-12 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
               <button
                 type="button"
@@ -194,7 +197,7 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
                 required
                 autoComplete="current-password"
                 onChange={cambiarUsuario}
-                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 pr-12 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-emerald-800 peer"
+                className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 pr-12 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-[var(--color-acento)] peer"
               />
               <button
                 type="button"
@@ -212,8 +215,8 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
             type="submit"
             //cargando inicia como false
             disabled={cargando}
-            className={`w-full bg-emerald-800 border-none rounded-lg px-6 py-3 text-white text-base font-semibold cursor-pointer transition-all duration-200 relative mb-6 hover:bg-emerald-900 active:translate-y-0.5 
-              ${cargando ? 'opacity-50 cursor-not-allowed':'cursor-pointer hover:bg-emerald-900 active:translate-y-0.5' }`}
+            className={`w-full border-none rounded-lg px-6 py-3 text-base font-semibold cursor-pointer transition-all duration-200 relative mb-6 ${tema.boton} active:translate-y-0.5
+              ${cargando ? 'opacity-50 cursor-not-allowed':'cursor-pointer active:translate-y-0.5' }`}
               >
           
           <span 
@@ -222,14 +225,16 @@ const Register = ({ tipoCuenta = "cliente", rol = "CLIENT", alCambiarALogin }) =
           
           <span 
           /*este span es la ruedita que se activa cuando cargando es true */
-          className={`btn-loader absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 border-2 border-transparent border-t-white rounded-full animate-spin transition-opacity duration-200 
+          className={`btn-loader absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 border-2 border-transparent ${tema.cargador} rounded-full animate-spin transition-opacity duration-200
                         ${cargando ? 'opacity-100' : 'opacity-0'}`}>
                         </span>
         </button>
       </form>
 
-      <p className="mt-5 text-sm text-slate-600">¿Ya tienes una cuenta? <button type="button" onClick={alCambiarALogin} className="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950">Iniciar sesión</button></p>
-    </section>
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+        <p>&iquest;Ya tienes una cuenta? <button type="button" onClick={alCambiarALogin} className={`font-semibold underline decoration-current underline-offset-4 ${tema.enlace}`}>Iniciar sesi&oacute;n</button></p>
+        <Link to={tema.rutaInicio} className={`border border-current px-4 py-2 font-semibold transition ${tema.enlace}`}>Volver al inicio</Link>
+      </div>    </section>
   );
 };
-export default Register;
+export default FormularioRegistro;

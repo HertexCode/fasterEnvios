@@ -1,81 +1,106 @@
-import React from "react";
-import { IconoFlechaIzquierda, IconoVerificar } from "../../../components/iconos/index";
 import { Link } from "react-router-dom";
+import LogoAguila from "../../../assets/Logo-aguila.png";
+import { IconoCandado, IconoCorreo, IconoEscudo, IconoFlechaIzquierda } from "../../../components/iconos/index.jsx";
 import useLogin from "../hooks/useLogin.jsx";
 
+const LoginAliadoPage = () => {
+  const { email, password, alerta, cargando, cambiarUsuario, iniciar } = useLogin({
+    redirigirSiAutenticado: true,
+    rolesPermitidos: ["ALIADO"],
+    rutaDespuesDeLogin: "/dashboard-aliado",
+  });
 
-const LoginAliado = () => {
-    const { email, password, alerta, cargando, cambiarUsuario, iniciar } = useLogin({ rolesPermitidos: ["ALIADO"], rutaDespuesDeLogin: "/dashboard-aliado" });
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-[#f1f5f2] px-4 py-6 sm:px-8 sm:py-10">
+      <div className="grid min-h-[620px] w-full max-w-5xl overflow-hidden border border-emerald-950/10 bg-white shadow-[0_24px_70px_-42px_rgba(6,78,59,0.4)] lg:grid-cols-2">
+        <section className="relative hidden overflow-hidden bg-emerald-900 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full border border-emerald-100/20" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full border border-emerald-100/15" />
 
-    return (
+          <Link to="/" className="relative z-10 flex w-fit items-center gap-3">
+            <img src={LogoAguila} alt="" className="h-12 w-auto object-contain brightness-0 invert" />
+            <span className="text-sm font-black tracking-[0.18em]">FASTER ENV&Iacute;OS</span>
+          </Link>
 
-        <div className="flex items-center justify-center min-h-screen bg-gray-100 font-sans text-gray-800 leading-relaxed">
+          <div className="relative z-10 max-w-md">
+            <span className="mb-5 inline-flex items-center gap-2 border border-emerald-100/30 px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100">
+              <IconoEscudo className="size-4" aria-hidden="true" /> Portal de aliados
+            </span>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight xl:text-5xl">La operación de tu negocio, en un solo lugar.</h1>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-emerald-100/75">
+              Ingresa con las credenciales asignadas para consultar tu panel de Faster Envíos.
+            </p>
+          </div>
 
-            <div className="flex flex-col max-w-[450px]   bg-white rounded-xl p-8 border border-gray-200 shadow-lg sm:p-6">
+          <p className="relative z-10 text-xs text-emerald-100/60">Acceso habilitado para cuentas aliadas.</p>
+        </section>
 
-                <div className="flex flex-col pb-6 items-center justify-around login-header">
-                    <h2 className="text-2xl font-bold text-slate-800 mb-2 sm:text-xl">Bienvenido de Nuevo</h2>
-                    <p className="text-slate-500 text-sm">Ingresa tus credenciales para acceder a tu cuenta</p>
-                </div>
+        <section className="flex flex-col justify-center px-6 py-8 sm:px-12 lg:px-10 xl:px-16" aria-labelledby="titulo-login-aliado">
+          <Link to="/" className="mb-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-emerald-950 lg:hidden">
+            <img src={LogoAguila} alt="" className="h-9 w-auto object-contain" /> Faster Envíos
+          </Link>
 
-                {alerta && (
-                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                        {alerta}
-                    </div>
-                )}
-                <form className="flex flex-col gap-4 login-form" id="loginForm" noValidate onSubmit={iniciar}>
-                    <div className="form-group mb-5">
-                        <div className="input-wrapper relative">
-                            <input type="email" id="email" placeholder="Email" value={email} name="email" required autoComplete="email" onChange={cambiarUsuario} className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-indigo-500 peer placeholder:text-slate-400" />
-                        </div>
-                        <span className="error-message" id="emailError"></span>
-                    </div>
+          <div className="mb-8">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Área de socios comerciales</p>
+            <h2 id="titulo-login-aliado" className="text-3xl font-bold tracking-tight text-slate-900">Iniciar sesión</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-500">Accede al panel de tu cuenta de aliado.</p>
+          </div>
 
-                    <div className="form-group mb-5">
-                        <div className="input-wrapper relative password-wrapper">
-                            <input type="password" id="password" placeholder="Contraseña" value={password} name="password" required autoComplete="current-password" onChange={cambiarUsuario} className="bg-white border-2 border-slate-200 rounded-lg px-4 pb-2 pt-3 pr-12 text-slate-800 text-base transition-all duration-200 w-full outline-none focus:border-indigo-500 peer placeholder:text-slate-400" />
-                            <button type="button" className="password-toggle" id="passwordToggle" aria-label="Toggle password visibility">
-                                <span className="eye-icon"></span>
-                            </button>
-                        </div>
-                        <span className="error-message" id="passwordError"></span>
-                    </div>
+          {alerta && <div className="mb-6 border-l-4 border-red-500 bg-red-50 p-3 text-sm text-red-800" role="alert">{alerta}</div>}
 
-                    <div className=" form-options flex justify-between items-center mb-6 flex-wrap gap-3 sm:flex-col sm:items-start sm:gap-4">
-                        <label className="remember-wrapper flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" id="remember" name="remember" className="peer hidden" />
-                            <span className="checkbox-label text-slate-500 text-sm cursor-pointer select-none flex items-center gap-2">
-                                <span className="checkmark w-4 h-4 border-2 border-gray-300 rounded flex items-center justify-center transition-all duration-200 flex-shrink-0 bg-white peer-checked:bg-indigo-500 peer-checked:border-indigo-500">
-                                    <span className="hidden peer-checked:block text-white text-xs font-bold"><IconoVerificar className="w-3 h-3" aria-hidden="true" /></span>
-                                </span>
-                                Recordarme
-                            </span>
-                        </label>
-                        <a href="#" className="forgot-password text-indigo-500 no-underline text-sm font-medium transition-colors duration-200 hover:text-indigo-600">¿Olvidaste tu contraseña?</a>
-                    </div>
+          <form className="space-y-5" noValidate onSubmit={iniciar}>
+            <label className="block text-sm font-semibold text-slate-700" htmlFor="correo-aliado">
+              Correo electrónico
+              <span className="relative mt-2 block">
+                <IconoCorreo className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+                <input
+                  id="correo-aliado"
+                  type="email"
+                  name="email"
+                  value={email}
+                  onChange={cambiarUsuario}
+                  placeholder="correo@empresa.com"
+                  autoComplete="username"
+                  required
+                  className="w-full border border-slate-300 bg-white py-3 pl-10 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+                />
+              </span>
+            </label>
 
-                    <button type="submit"
-                        disabled={cargando}
-                        className={`w-full bg-indigo-500 border-none rounded-lg px-6 py-3 text-white text-base font-semibold cursor-pointer transition-all duration-200 relative mb-6 hover:bg-indigo-600 active:translate-y-0.5
-                    ${cargando ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-indigo-600 active:translate-y-0.5'}`} >
+            <label className="block text-sm font-semibold text-slate-700" htmlFor="contrasena-aliado">
+              Contraseña
+              <span className="relative mt-2 block">
+                <IconoCandado className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+                <input
+                  id="contrasena-aliado"
+                  type="password"
+                  name="password"
+                  value={password}
+                  onChange={cambiarUsuario}
+                  placeholder="Ingresa tu contraseña"
+                  autoComplete="current-password"
+                  required
+                  className="w-full border border-slate-300 bg-white py-3 pl-10 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+                />
+              </span>
+            </label>
 
-                        <span className={`btn-text transition-opacity duration-200 ${cargando ? 'opacity-0' : 'opacity-100'}`}
-                        >Iniciar Sesión</span>
+            <button type="submit" disabled={cargando} className="w-full bg-emerald-800 px-5 py-3.5 font-semibold text-white transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60">
+              {cargando ? "Validando acceso..." : "Entrar al panel"}
+            </button>
+          </form>
 
-                        <span className={`btn-loader absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 border-2 border-transparent border-t-white rounded-full opacity-0 animate-spin transition-opacity duration-200
-                        ${cargando ? 'opacity-100' : 'opacity-0'}`}>
-                        </span>
-                    </button>
-                </form>
+          <p className="mt-6 border-l-2 border-emerald-700/30 pl-3 text-xs leading-5 text-slate-500">
+            Este portal no permite crear cuentas. Si necesitas acceso, solicítalo a tu contacto de Faster Envíos.
+          </p>
 
-                <Link className="flex flex-col items-center mx-auto mt-5 gap-1 w-28 bg-transparent border-none text-teal-600 text-xs cursor-pointer p-2 rounded-lg transition-colors duration-200 hover:text-orange-500" to="/home" type="button">
-                    <IconoFlechaIzquierda className="size-10 transition-all duration-300" aria-label="Regresar" />
-                    Inicio
-                </Link>
+          <Link to="/" className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-emerald-800">
+            <IconoFlechaIzquierda className="size-4" aria-hidden="true" /> Volver al inicio
+          </Link>
+        </section>
+      </div>
+    </main>
+  );
+};
 
-            </div>
-        </div>
-
-    );
-}
-export default LoginAliado;
+export default LoginAliadoPage;

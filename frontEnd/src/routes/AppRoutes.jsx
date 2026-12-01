@@ -16,6 +16,7 @@ import RastrearGuiaPage from "../features/shipments/pages/RastrearGuiaPage.jsx";
 // Auth Pages
 import LoginAliadoPage from "../features/auth/pages/LoginAliadoPage.jsx";
 import FlujoAutenticacionPage from "../features/auth/pages/FlujoAutenticacionPage.jsx";
+import PaginaInicioRepartidor from "../features/repartidor/pages/HomeRepartidorPage.jsx";
 
 // Protected Dashboard
 import DashboardAliadoPage from "../features/dashboard/pages/DashboardAliadoPage.jsx";
@@ -36,6 +37,7 @@ const AppRoutes = () => {
       </Route>
 
       {/* Auth Pages */}
+      <Route path="/repartidor" element={<PaginaInicioRepartidor />} />
       <Route path="/login" element={<FlujoAutenticacionPage />} />
       <Route path="/aliado/login" element={<LoginAliadoPage />} />
       <Route path="/register" element={<FlujoAutenticacionPage />} />
